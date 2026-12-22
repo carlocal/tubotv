@@ -65,15 +65,18 @@
       <path d="M520 470 L520 352 Q520 336 536 336 L800 336 Q812 336 816 346 L850 400 L900 412 Q916 416 916 432 L916 470 Z" fill="#f3f0e8"/>
       <path d="M818 352 L846 400 L818 400 Z" fill="#d8eefc" stroke-width="3"/>
       <rect x="540" y="356" width="250" height="84" rx="10" fill="#fff"/>
-      <path d="M560 380 L586 370 L586 422 L560 412 Z" fill="#e85a5a"/>
-      <circle cx="575" cy="396" r="6" fill="#fff" stroke="none"/>
+      <!-- simbolo di fantasia: due antennine e un triangolo "play" -->
+      <path d="M573 382 L561 362 M573 382 L587 364" stroke-width="3"/>
+      <circle cx="561" cy="361" r="3.5" fill="#33333f"/>
+      <circle cx="587" cy="363" r="3.5" fill="#33333f"/>
+      <path d="M558 386 L558 424 L594 405 Z" fill="#f08a4b" stroke-width="3"/>
       <circle cx="590" cy="476" r="26" fill="#33333f"/><circle cx="590" cy="476" r="10" fill="#cfd4da"/>
       <circle cx="840" cy="476" r="26" fill="#33333f"/><circle cx="840" cy="476" r="10" fill="#cfd4da"/>
       <path d="M680 336 L680 318" stroke-width="6"/>
       <path d="M660 318 L700 318 L716 296 L644 296 Z" fill="#cfd4da"/>
     </g>
-    <text x="690" y="394" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="26" fill="#e0002b">PUBBLICITÀ</text>
-    <text x="690" y="424" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="16" fill="#33333f">COMPRA! COMPRA!</text>
+    <text x="696" y="394" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="26" fill="#e0002b">PUBBLICITÀ</text>
+    <text x="696" y="424" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="16" fill="#33333f">COMPRA! COMPRA!</text>
     <g class="shout" stroke="#e85a5a" stroke-width="4" stroke-linecap="round" fill="none">
       <path d="M632 286 L616 270 M690 280 L690 258 M748 286 L764 270"/>
     </g>

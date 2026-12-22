@@ -123,6 +123,8 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .ad-cover.on { display: flex; }
 /* Scenetta: il piccione si alza dalla TV e fa la cacca sulla "pubblicità" (animata dentro l'SVG) */
 .ad-scene { width: 64rem; height: 36rem; max-width: 70%; }
+.ad-street { position: absolute; right: 3rem; bottom: 3rem; width: 30rem; height: 16.875rem;
+  border-radius: 1.6rem; border: .4rem solid #fff; box-shadow: 0 .6rem 1.6rem rgba(47,62,70,.18); }
 .ad-text { font-size: 3.4rem; font-weight: 700; color: var(--ink); margin-top: 1rem; text-align: center; }
 .ad-dots { margin-top: 2rem; }
 .ad-dots span { display: inline-block; width: 1.6rem; height: 1.6rem; margin: 0 .6rem; border-radius: 50%;
