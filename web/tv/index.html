@@ -10,6 +10,8 @@
 </head>
 <body>
 <div id="bg-logo"></div>
+<!-- Piccioni a tutto schermo: salvaschermo e, ogni tanto, all'avvio. Un tasto qualsiasi la chiude. -->
+<div class="pigeon-show" id="pigeon-show"><img id="pigeon-show-img" alt=""><div class="pigeon-show-hint" data-i18n="tv.showHint"></div></div>
 <!-- Solo per le prove del modulo TizenBrew (indirizzo con tbdebug=1) -->
 <div id="tb-debug" class="tb-debug"></div>
 
@@ -101,8 +103,6 @@
     <img class="ad-scene" id="ad-scene" src="../common/ad/venditori.svg" alt="">
     <div class="ad-text" data-i18n="tv.adWait"></div>
     <div class="ad-dots"><span></span><span></span><span></span></div>
-    <!-- Nell'angolo: piccioni sulla strada, persone allegre e persone incollate al telefono -->
-    <img class="ad-street" src="../common/ad/strada.svg" alt="">
   </div>
   <div class="player-overlay" id="player-overlay">
     <div class="player-title" id="player-title"></div>

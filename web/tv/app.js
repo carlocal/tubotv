@@ -99,6 +99,8 @@
     this.nav = deps.nav;
     this.storage = deps.storage;
     this.tb = { reached: false, stats: null, covered: 0 }; // modulo TizenBrew (Samsung)
+    this.lastKeyAt = Date.now();  // per il salvaschermo dei piccioni
+    this.pigeonShow = false;
     this.screen = null;
     this.family = null;
     this.familyId = null;
@@ -357,6 +359,11 @@
     var first = this.homeTiles()[0];
     // Di partenza il focus va sul primo canale, non sui pulsanti in alto.
     this.show("home", focusKey, first ? "ch:" + first.id : null);
+    // Ogni tanto, alla prima apertura della home, i piccioni a tutto schermo per un giro.
+    if (!this.introDone) {
+      this.introDone = true;
+      if (Math.random() < INTRO_CHANCE || /[?&]pigeons=1/.test(window.location.search)) this.showPigeons(INTRO_MS);
+    }
   };
 
   TvApp.prototype.renderHome = function () {
@@ -667,6 +674,7 @@
   /** Ogni secondo: conta il tempo di visione e ferma tutto quando finisce. */
   TvApp.prototype.tick = function () {
     if (this.player && this.player.ad && Date.now() - this.player.adSince > AD_MAX_MS) this.setAdCover(false);
+    if (!this.pigeonShow && SAVER_SCREENS[this.screen] && Date.now() - this.lastKeyAt > SAVER_IDLE_MS) this.showPigeons(0);
     if (this.screen !== "player" || !this.player || this.player.state !== "playing" || this.player.ad) return;
     var day = R.dayKey(new Date());
     this.activity.usage[day] = (this.activity.usage[day] || 0) + 1;
@@ -880,7 +888,37 @@
     else if (inShell()) window.parent.postMessage({ titubo: "exit" }, "*"); // il guscio chiude l'app
   };
 
+  // --- Piccioni a tutto schermo (web/common/show/, generate da tools/make-pigeon-show.js) --- //
+  // Salvaschermo dopo un po' senza tasti, e ogni tanto all'avvio. Un tasto qualsiasi la chiude.
+  var PIGEON_SHOWS = ["strada", "parco", "spiaggia", "fermata"];
+  var SAVER_IDLE_MS = 3 * 60 * 1000;
+  var SAVER_SCREENS = { home: 1, channel: 1, search: 1, end: 1 };
+  var INTRO_CHANCE = 1 / 3;
+  var INTRO_MS = 7500;  // un giro della scena (7 s)
+  var lastShow = -1;
+
+  TvApp.prototype.showPigeons = function (ms) {
+    var i = Math.floor(Math.random() * PIGEON_SHOWS.length);
+    if (i === lastShow) i = (i + 1) % PIGEON_SHOWS.length;
+    lastShow = i;
+    $("pigeon-show-img").src = "../common/show/" + PIGEON_SHOWS[i] + ".svg";
+    $("pigeon-show").classList.add("on");
+    this.pigeonShow = true;
+    var self = this;
+    clearTimeout(this.pigeonTimer);
+    if (ms) this.pigeonTimer = setTimeout(function () { self.hidePigeons(); }, ms);
+  };
+
+  TvApp.prototype.hidePigeons = function () {
+    clearTimeout(this.pigeonTimer);
+    $("pigeon-show").classList.remove("on");
+    this.pigeonShow = false;
+    this.lastKeyAt = Date.now();
+  };
+
   TvApp.prototype.onKey = function (e) {
+    this.lastKeyAt = Date.now();
+    if (this.pigeonShow) { if (e.preventDefault) e.preventDefault(); return this.hidePigeons(); } // il tasto chiude e basta
     // Sul computer: lettere della tastiera nella ricerca.
     if (this.screen === "search" && !e.ctrlKey && !e.altKey) {
       if (e.key && /^[a-z0-9 ]$/i.test(e.key)) { this.typeKey(e.key === " " ? "␣" : e.key.toUpperCase()); e.preventDefault(); return; }
@@ -988,6 +1026,7 @@
       else if (t._onEnter) t._onEnter();
     });
     $("btn-search")._onEnter = function () { app.openSearch(); };
+    $("pigeon-show").addEventListener("click", function (ev) { ev.stopPropagation(); app.hidePigeons(); });
     $("btn-lang")._onEnter = function () { app.chooseLanguage(function () { app.goHome("btn:lang"); }); };
     $("end-home")._onEnter = function () {
       if ($("s-end").classList.contains("ready")) app.leaveEnd(); // prima della fine dell'animazione OK non fa nulla

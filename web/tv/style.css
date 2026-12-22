@@ -123,8 +123,12 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .ad-cover.on { display: flex; }
 /* Scenetta: il piccione si alza dalla TV e fa la cacca sulla "pubblicità" (animata dentro l'SVG) */
 .ad-scene { width: 64rem; height: 36rem; max-width: 70%; }
-.ad-street { position: absolute; right: 3rem; bottom: 3rem; width: 30rem; height: 16.875rem;
-  border-radius: 1.6rem; border: .4rem solid #fff; box-shadow: 0 .6rem 1.6rem rgba(47,62,70,.18); }
+/* Piccioni a tutto schermo (salvaschermo e avvio) */
+.pigeon-show { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 40; background: #e7f1f2; }
+.pigeon-show.on { display: block; }
+.pigeon-show img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pigeon-show-hint { position: absolute; left: 50%; bottom: 2.4rem; transform: translateX(-50%); font-size: 1.8rem;
+  color: var(--muted); background: rgba(255,255,255,.7); padding: .4rem 1.6rem; border-radius: 2rem; }
 .ad-text { font-size: 3.4rem; font-weight: 700; color: var(--ink); margin-top: 1rem; text-align: center; }
 .ad-dots { margin-top: 2rem; }
 .ad-dots span { display: inline-block; width: 1.6rem; height: 1.6rem; margin: 0 .6rem; border-radius: 50%;

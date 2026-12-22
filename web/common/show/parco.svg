@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270">
+  <title>Tubotì: piccioni (parco)</title>
+  <!--
+    Modello delle scene a tutto schermo dei piccioni (salvaschermo e avvio), ciclo di 7 secondi.
+    Generate da tools/make-pigeon-show.js, che inserisce lo sfondo al posto di BACKGROUND.
+    Tre piccioncini volano sopra la scena. Due persone allegre chiacchierano, alzano la testa e
+    indicano i piccioni: quando arriva la cacchina si scansano. Due persone guardano solo il
+    telefono e il tablet: non si accorgono di niente, e la cacchina finisce in testa a una di loro.
+  -->
+  <style>
+    .flock { animation: flock 7s linear infinite; }
+    .wing { animation: flap .28s ease-in-out infinite alternate; transform-origin: 0px 0px; }
+    .stepL { animation: stepL 7s ease-in-out infinite; }
+    .stepR { animation: stepR 7s ease-in-out infinite; }
+    .armL { transform-origin: 138px 187px; animation: armL 7s ease-in-out infinite; }
+    .armR { transform-origin: 167px 187px; animation: armR 7s ease-in-out infinite; }
+    .look { animation: look 7s ease-in-out infinite; }
+    .bubble { opacity: 0; animation: bubble 7s ease-in-out infinite; }
+    .drop1 { opacity: 0; animation: drop1 7s linear infinite; }
+    .drop2 { opacity: 0; animation: drop2 7s linear infinite; }
+    .splat1 { opacity: 0; animation: splat1 7s ease-out infinite; }
+    .splat2 { opacity: 0; animation: splat2 7s ease-out infinite; }
+    .legA { transform-origin: 300px 210px; animation: legA .7s ease-in-out infinite alternate; }
+    .legB { transform-origin: 300px 210px; animation: legB .7s ease-in-out infinite alternate; }
+    .glow { animation: glow 1.4s ease-in-out infinite alternate; }
+    @keyframes flock { from { transform: translateX(-70px); } to { transform: translateX(560px); } }
+    @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.6); } }
+    @keyframes stepL { 0%, 31% { transform: translateX(0px); } 36%, 91% { transform: translateX(-26px); } 97%, 100% { transform: translateX(0px); } }
+    @keyframes stepR { 0%, 31% { transform: translateX(0px); } 36%, 91% { transform: translateX(26px); } 97%, 100% { transform: translateX(0px); } }
+    @keyframes armL { 0%, 8% { transform: rotate(0deg); } 14%, 62% { transform: rotate(-125deg); } 70%, 100% { transform: rotate(0deg); } }
+    @keyframes armR { 0%, 8% { transform: rotate(0deg); } 14%, 62% { transform: rotate(125deg); } 70%, 100% { transform: rotate(0deg); } }
+    @keyframes look { 0%, 8% { transform: translateY(0px); } 14%, 62% { transform: translateY(-3px); } 70%, 100% { transform: translateY(0px); } }
+    @keyframes bubble { 0%, 12% { opacity: 0; } 16%, 40% { opacity: 1; } 45%, 100% { opacity: 0; } }
+    @keyframes drop1 {
+      0%, 35% { opacity: 0; transform: translateY(0px); }
+      35.5% { opacity: 1; transform: translateY(0px); }
+      40% { opacity: 1; transform: translateY(158px); }
+      40.5%, 100% { opacity: 0; transform: translateY(158px); }
+    }
+    @keyframes drop2 {
+      0%, 60% { opacity: 0; transform: translateY(0px); }
+      60.5% { opacity: 1; transform: translateY(0px); }
+      64% { opacity: 1; transform: translateY(92px); }
+      64.5%, 100% { opacity: 0; transform: translateY(92px); }
+    }
+    @keyframes splat1 { 0%, 40% { opacity: 0; } 41%, 89% { opacity: 1; } 93%, 100% { opacity: 0; } }
+    @keyframes splat2 { 0%, 64% { opacity: 0; } 65%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes legA { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+    @keyframes legB { from { transform: rotate(14deg); } to { transform: rotate(-14deg); } }
+    @keyframes glow { from { opacity: .35; } to { opacity: .8; } }
+  </style>
+
+  <!-- sfondo: parco (generato da tools/make-pigeon-show.js) -->
+  <rect width="480" height="270" fill="#e6f3ee"/>
+  <circle cx="420" cy="46" r="20" fill="#fbe3a0"/>
+  <path d="M0 200 Q80 160 170 196 Q260 150 360 192 Q420 170 480 186 L480 230 L0 230 Z" fill="#cfe5cf"/>
+  <rect y="226" width="480" height="44" fill="#b9dcae"/>
+  <path d="M0 240 Q240 232 480 240 L480 252 Q240 244 0 252 Z" fill="#e6dcc6"/>
+  <g stroke="#33333f" stroke-width="2" stroke-linejoin="round">
+    <path d="M50 228 L50 186" stroke="#8a5a2b" stroke-width="6"/><circle cx="50" cy="168" r="26" fill="#8cc49a"/>
+    <path d="M460 228 L460 196" stroke="#8a5a2b" stroke-width="6"/><circle cx="460" cy="180" r="20" fill="#9fd0a8"/>
+    <path d="M228 214 L280 214 M232 214 L232 228 M276 214 L276 228" stroke="#8a5a2b" stroke-width="4"/>
+    <rect x="225" y="200" width="58" height="8" rx="3" fill="#c98f6a"/>
+  </g>
+  <g fill="#f4a3b5"><circle cx="350" cy="232" r="3"/><circle cx="362" cy="236" r="3"/><circle cx="90" cy="234" r="3"/></g>
+
+  <!-- ===== persone allegre (parlano tra loro, guardano in su e indicano i piccioni) ===== -->
+  <g class="stepL">
+    <g stroke="#33333f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M126 228 L128 208 M136 228 L134 208" stroke="#4a5a8a" stroke-width="5"/>
+      <rect x="120" y="180" width="22" height="31" rx="8" fill="#8cc49a"/>
+      <path d="M123 187 L118 204" stroke="#8cc49a" stroke-width="5"/>
+      <g class="armL"><path d="M138 187 L144 205" stroke="#8cc49a" stroke-width="5"/></g>
+      <g class="look">
+        <circle cx="131" cy="167" r="11" fill="#f2c7a0"/>
+        <path d="M121 163 Q123 152 132 153 Q141 153 142 162 Q134 157 121 163 Z" fill="#5a3a22"/>
+        <circle cx="134" cy="166" r="1.6" fill="#222" stroke="none"/>
+        <path d="M130 172 Q134 175 138 171" fill="none" stroke-width="1.8"/>
+      </g>
+    </g>
+  </g>
+  <g class="stepR">
+    <g stroke="#33333f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M169 228 L171 208 M179 228 L177 208" stroke="#7a2d6b" stroke-width="5"/>
+      <path d="M161 211 L163 182 Q174 176 185 182 L189 211 Z" fill="#f2a65a"/>
+      <path d="M185 187 L190 204" stroke="#f2a65a" stroke-width="5"/>
+      <g class="armR"><path d="M167 187 L161 205" stroke="#f2a65a" stroke-width="5"/></g>
+      <g class="look">
+        <circle cx="174" cy="167" r="11" fill="#c98f6a"/>
+        <path d="M162 168 Q160 152 174 152 Q188 152 186 168 Q190 178 184 182 Q186 160 174 158 Q162 160 164 182 Q158 178 162 168 Z" fill="#2b2b2b"/>
+        <circle cx="171" cy="166" r="1.6" fill="#222" stroke="none"/>
+        <path d="M167 171 Q171 175 175 172" fill="none" stroke-width="1.8"/>
+      </g>
+    </g>
+  </g>
+  <g class="bubble">
+    <rect x="124" y="122" width="58" height="22" rx="10" fill="#fff" stroke="#33333f" stroke-width="2"/>
+    <path d="M150 144 L146 152 L158 144 Z" fill="#fff" stroke="#33333f" stroke-width="2" stroke-linejoin="round"/>
+    <text x="153" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#3f8f80">Guarda!</text>
+  </g>
+
+  <!-- ===== persona col telefono (cammina sul posto, testa bassa, non si accorge di niente) ===== -->
+  <g stroke="#33333f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g class="legA"><path d="M300 210 L297 228" stroke="#555d6e" stroke-width="5"/></g>
+    <g class="legB"><path d="M300 210 L303 228" stroke="#555d6e" stroke-width="5"/></g>
+    <rect x="289" y="181" width="22" height="31" rx="8" fill="#9aa3b5"/>
+    <path d="M308 188 Q316 194 314 186" fill="none" stroke="#9aa3b5" stroke-width="5"/>
+    <ellipse class="glow" cx="312" cy="178" rx="12" ry="9" fill="#bfe6ff" stroke="none"/>
+    <rect x="309" y="178" width="8" height="12" rx="2" fill="#33333f" stroke-width="1.5"/>
+    <rect x="310.5" y="180" width="5" height="8" fill="#9fe0ff" stroke="none"/>
+    <circle cx="304" cy="170" r="11" fill="#f2c7a0"/>
+    <path d="M294 168 Q294 156 305 157 Q314 158 315 166 Q305 162 294 168 Z" fill="#a0522d"/>
+    <path d="M307 173 L311 173" stroke-width="1.6"/>
+    <path d="M305 178 L310 178" stroke-width="1.6"/>
+  </g>
+
+  <!-- ===== persona col tablet (ferma, ipnotizzata) ===== -->
+  <g stroke="#33333f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M404 228 L405 208 M414 228 L413 208" stroke="#3b4a5c" stroke-width="5"/>
+    <rect x="398" y="180" width="22" height="31" rx="8" fill="#c7b0dc"/>
+    <ellipse class="glow" cx="420" cy="186" rx="15" ry="11" fill="#bfe6ff" stroke="none"/>
+    <rect x="413" y="180" width="16" height="13" rx="2" fill="#33333f" stroke-width="1.5"/>
+    <rect x="415" y="182" width="12" height="9" fill="#9fe0ff" stroke="none"/>
+    <circle cx="413" cy="170" r="11" fill="#e0a77a"/>
+    <path d="M402 172 Q400 156 414 156 Q426 157 425 170 Q414 162 402 172 Z" fill="#f0b429"/>
+    <path d="M416 173 L420 173" stroke-width="1.6"/>
+  </g>
+
+  <!-- ===== cacchine e splat ===== -->
+  <g transform="translate(150,68)">
+    <g class="drop1"><path d="M0 -5 Q4 0 3.5 3 Q3 6.5 0 6.5 Q-3 6.5 -3.5 3 Q-4 0 0 -5 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="1.5"/></g>
+  </g>
+  <g transform="translate(306,68)">
+    <g class="drop2"><path d="M0 -5 Q4 0 3.5 3 Q3 6.5 0 6.5 Q-3 6.5 -3.5 3 Q-4 0 0 -5 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="1.5"/></g>
+  </g>
+  <g class="splat1">
+    <path d="M138 230 Q140 224 146 225 Q150 220 156 224 Q163 223 162 229 Q156 233 150 231 Q143 233 138 230 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="1.5"/>
+  </g>
+  <g class="splat2">
+    <path d="M295 161 Q296 154 302 155 Q305 150 310 154 Q316 154 314 160 Q309 164 304 162 Q298 164 295 161 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="1.5"/>
+    <path d="M292 150 L288 146 M316 150 L320 146" stroke="#ff9f1c" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- ===== stormo di piccioncini ===== -->
+  <g class="flock">
+    <g transform="translate(0,58)">
+      <g stroke="#33333f" stroke-width="1.5" stroke-linejoin="round">
+        <ellipse cx="0" cy="0" rx="10" ry="6.5" fill="#a9b3c6"/>
+        <circle cx="10" cy="-4" r="5" fill="#a9b3c6"/>
+        <path d="M14 -4 L18 -3 L14 -2 Z" fill="#ff9f1c"/>
+        <circle cx="11.5" cy="-5" r="1" fill="#222" stroke="none"/>
+        <g class="wing"><path d="M-4 -2 L4 -2 L-2 -14 Z" fill="#7d889f"/></g>
+      </g>
+    </g>
+    <g transform="translate(-34,46) scale(.8)">
+      <g stroke="#33333f" stroke-width="1.5" stroke-linejoin="round">
+        <ellipse cx="0" cy="0" rx="10" ry="6.5" fill="#a9b3c6"/>
+        <circle cx="10" cy="-4" r="5" fill="#a9b3c6"/>
+        <path d="M14 -4 L18 -3 L14 -2 Z" fill="#ff9f1c"/>
+        <circle cx="11.5" cy="-5" r="1" fill="#222" stroke="none"/>
+        <g class="wing"><path d="M-4 -2 L4 -2 L-2 -14 Z" fill="#7d889f"/></g>
+      </g>
+    </g>
+    <g transform="translate(-60,64) scale(.7)">
+      <g stroke="#33333f" stroke-width="1.5" stroke-linejoin="round">
+        <ellipse cx="0" cy="0" rx="10" ry="6.5" fill="#a9b3c6"/>
+        <circle cx="10" cy="-4" r="5" fill="#a9b3c6"/>
+        <path d="M14 -4 L18 -3 L14 -2 Z" fill="#ff9f1c"/>
+        <circle cx="11.5" cy="-5" r="1" fill="#222" stroke="none"/>
+        <g class="wing"><path d="M-4 -2 L4 -2 L-2 -14 Z" fill="#7d889f"/></g>
+      </g>
+    </g>
+  </g>
+</svg>
