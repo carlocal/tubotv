@@ -20,6 +20,24 @@
     .drop2 { opacity: 0; animation: drop2 7s linear infinite; }
     .splat1 { opacity: 0; animation: splat1 7s ease-out infinite; }
     .splat2 { opacity: 0; animation: splat2 7s ease-out infinite; }
+    .drop3 { opacity: 0; animation: drop3 7s linear infinite; }
+    .drop4 { opacity: 0; animation: drop4 7s linear infinite; }
+    .splat3 { opacity: 0; animation: splat3 7s ease-out infinite; }
+    .splat4 { opacity: 0; animation: splat4 7s ease-out infinite; }
+    @keyframes drop3 {
+      0%, 76.5% { opacity: 0; transform: translateY(0px); }
+      77% { opacity: 1; transform: translateY(0px); }
+      80.5% { opacity: 1; transform: translateY(92px); }
+      81%, 100% { opacity: 0; transform: translateY(92px); }
+    }
+    @keyframes drop4 {
+      0%, 68.7% { opacity: 0; transform: translateY(0px); }
+      69.2% { opacity: 1; transform: translateY(0px); }
+      75% { opacity: 1; transform: translateY(176px); }
+      75.5%, 100% { opacity: 0; transform: translateY(176px); }
+    }
+    @keyframes splat3 { 0%, 80.5% { opacity: 0; } 81.5%, 98% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes splat4 { 0%, 75% { opacity: 0; } 76%, 97% { opacity: 1; } 100% { opacity: 0; } }
     .legA { transform-origin: 300px 210px; animation: legA .7s ease-in-out infinite alternate; }
     .legB { transform-origin: 300px 210px; animation: legB .7s ease-in-out infinite alternate; }
     .glow { animation: glow 1.4s ease-in-out infinite alternate; }
@@ -117,6 +135,14 @@
     <path d="M305 178 L310 178" stroke-width="1.6"/>
   </g>
 
+  <!-- ===== bucce di banana tra le due persone col telefono ===== -->
+  <g stroke="#33333f" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M344 228 Q346 220 352 222 Q350 216 356 216 Q358 221 356 224 Q362 220 364 226 Q358 230 344 228 Z" fill="#f6d55c"/>
+    <path d="M352 222 Q354 226 356 224" fill="none" stroke="#c9a227"/>
+    <path d="M368 229 Q370 222 375 224 Q376 218 381 220 Q381 225 379 227 Q385 225 386 230 Q378 232 368 229 Z" fill="#f6d55c"/>
+    <circle cx="356" cy="216" r="1.2" fill="#6b4f1d" stroke="none"/>
+  </g>
+
   <!-- ===== persona col tablet (ferma, ipnotizzata) ===== -->
   <g stroke="#33333f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M404 228 L405 208 M414 228 L413 208" stroke="#3b4a5c" stroke-width="5"/>
@@ -135,6 +161,20 @@
   </g>
   <g transform="translate(306,68)">
     <g class="drop2"><path d="M0 -5 Q4 0 3.5 3 Q3 6.5 0 6.5 Q-3 6.5 -3.5 3 Q-4 0 0 -5 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="1.5"/></g>
+  </g>
+  <!-- terza cacchina: sulla persona col tablet; quarta: da un altro piccione, sul marciapiede -->
+  <g transform="translate(413,68)">
+    <g class="drop3"><path d="M0 -5 Q4 0 3.5 3 Q3 6.5 0 6.5 Q-3 6.5 -3.5 3 Q-4 0 0 -5 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="1.5"/></g>
+  </g>
+  <g transform="translate(332,52)">
+    <g class="drop4"><path d="M0 -5 Q4 0 3.5 3 Q3 6.5 0 6.5 Q-3 6.5 -3.5 3 Q-4 0 0 -5 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="1.5"/></g>
+  </g>
+  <g class="splat3">
+    <path d="M404 161 Q405 154 411 155 Q414 150 419 154 Q425 154 423 160 Q418 164 413 162 Q407 164 404 161 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="1.5"/>
+    <path d="M401 150 L397 146 M425 150 L429 146" stroke="#ff9f1c" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g class="splat4">
+    <path d="M322 231 Q324 225 330 226 Q334 221 340 225 Q346 225 344 230 Q338 234 332 232 Q326 234 322 231 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="1.5"/>
   </g>
   <g class="splat1">
     <path d="M138 230 Q140 224 146 225 Q150 220 156 224 Q163 223 162 229 Q156 233 150 231 Q143 233 138 230 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="1.5"/>
