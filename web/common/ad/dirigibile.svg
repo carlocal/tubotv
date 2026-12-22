@@ -1,10 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
-  <title>Tubotì: il piccione e la pubblicità</title>
-  <!--
-    Copre la pubblicità sulla TV. Il piccione di Tubotì si alza dalla TV, vola sul "set" di una
-    pubblicità (cartellone, venditore col megafono, venditrice con la scatola) e... splat!
-    Poi torna sulla TV. Animazione CSS dentro l'SVG, ciclo di 7 secondi.
-  -->
+  <title>Tubotì: il piccione e la pubblicità (dirigibile)</title>
+  <!-- Generato da tools/make-ad-scenes.js: non modificare a mano. -->
   <style>
     .pg { animation: fly 7s ease-in-out infinite; }
     .wing { animation: flap .32s ease-in-out infinite alternate; }
@@ -17,20 +13,21 @@
     .spark { animation: twinkle 1.1s ease-in-out infinite alternate; }
     .spark.b { animation-delay: .5s; }
     .bob { animation: bob 2.4s ease-in-out infinite; }
+    .drift { animation: drift 7s ease-in-out infinite; }
     @keyframes fly {
       0%, 12% { transform: translate(0px, 0px); }
-      24% { transform: translate(180px, -260px); }
-      36% { transform: translate(480px, -235px); }
-      40%, 58% { transform: translate(492px, -217px); }
-      70% { transform: translate(280px, -300px); }
+      24% { transform: translate(213px, -315px); }
+      36% { transform: translate(574px, -283px); }
+      40%, 58% { transform: translate(592px, -265px); }
+      70% { transform: translate(332px, -345px); }
       85%, 100% { transform: translate(0px, 0px); }
     }
     @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(.35); } }
     @keyframes drop {
       0%, 44% { opacity: 0; transform: translateY(0px); }
       45% { opacity: 1; transform: translateY(0px); }
-      52% { opacity: 1; transform: translateY(80px); }
-      53%, 100% { opacity: 0; transform: translateY(80px); }
+      52% { opacity: 1; transform: translateY(54px); }
+      53%, 100% { opacity: 0; transform: translateY(54px); }
     }
     @keyframes splat {
       0%, 52% { opacity: 0; transform: scale(.2); }
@@ -43,19 +40,13 @@
       60%, 88% { opacity: 1; transform: translateY(0px); }
       95%, 100% { opacity: 0; transform: translateY(0px); }
     }
-    @keyframes shout {
-      0%, 50% { opacity: 1; }
-      54%, 92% { opacity: 0; }
-      100% { opacity: 1; }
-    }
+    @keyframes shout { 0%, 50% { opacity: 1; } 54%, 92% { opacity: 0; } 100% { opacity: 1; } }
     @keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
     @keyframes bob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes drift { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-10px); } }
   </style>
+  <ellipse cx="480" cy="505" rx="470" ry="26" fill="#e3ece1"/>
 
-  <!-- pavimento -->
-  <ellipse cx="480" cy="505" rx="470" ry="26" fill="#f3e2c8"/>
-
-  <!-- ===== La TV di Tubotì (a sinistra) ===== -->
   <g transform="translate(70,330) scale(.55)" stroke="#33333f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M142 122 L86 18 M142 122 L208 24" fill="none" stroke="#4a4a4a" stroke-width="9"/>
     <circle cx="86" cy="16" r="11" fill="#4a4a4a"/>
@@ -69,69 +60,31 @@
     <circle cx="258" cy="236" r="14" fill="#ffd23f"/>
   </g>
 
-  <!-- ===== Il set della pubblicità (a destra) ===== -->
-  <!-- cartellone -->
-  <g stroke="#33333f" stroke-width="5" stroke-linejoin="round">
-    <path d="M735 172 L735 300 M885 172 L885 300" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
-    <rect x="690" y="60" width="240" height="118" rx="14" fill="#ffd23f"/>
-    <rect x="702" y="72" width="216" height="94" rx="10" fill="#fff" stroke-width="4"/>
-  </g>
-  <text x="810" y="110" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" fill="#e0002b">SUPER</text>
-  <text x="810" y="148" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" fill="#e0002b">OFFERTA!</text>
-  <g fill="#ff9f1c" class="spark"><path d="M676 70 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 Z"/></g>
-  <g fill="#ff9f1c" class="spark b"><path d="M944 150 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5 Z"/></g>
-
-  <!-- venditore col megafono -->
-  <g stroke="#33333f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M572 486 L576 430 M628 486 L624 430" stroke-width="12" stroke="#2f3b66"/>
-    <path d="M556 340 Q600 322 644 340 L652 440 L548 440 Z" fill="#3a5bd9"/>
-    <path d="M586 336 L600 362 L614 336 Z" fill="#fff"/>
-    <path d="M600 344 L594 378 L600 392 L606 378 Z" fill="#e0002b" stroke-width="3"/>
-    <circle cx="600" cy="300" r="30" fill="#f6c9a0"/>
-    <path d="M572 290 Q574 262 600 264 Q628 262 630 290 Q616 278 600 280 Q584 278 572 290 Z" fill="#6b3f1f"/>
-    <circle cx="590" cy="298" r="3.5" fill="#222" stroke="none"/>
-    <circle cx="611" cy="298" r="3.5" fill="#222" stroke="none"/>
-    <path d="M586 312 Q600 326 615 312" fill="#fff" stroke-width="3"/>
-    <!-- braccio e megafono -->
-    <path d="M644 352 Q672 340 676 318" fill="none" stroke="#3a5bd9" stroke-width="14"/>
-    <path d="M668 312 L700 288 L712 330 L676 326 Z" fill="#f2f2f2"/>
-    <path d="M700 288 L712 330" stroke-width="6"/>
-    <path d="M548 352 Q530 380 548 408" fill="none" stroke="#3a5bd9" stroke-width="14"/>
-  </g>
-  <!-- quello che grida (sparisce dopo lo splat) -->
-  <g class="shout" stroke="#e0002b" stroke-width="5" stroke-linecap="round" fill="none">
-    <path d="M722 296 L744 284 M726 312 L752 310 M722 328 L744 338"/>
-  </g>
-
-  <!-- venditrice con la scatola -->
-  <g class="bob">
+  <g class="drift">
     <g stroke="#33333f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M800 486 L804 440 M840 486 L836 440" stroke-width="11" stroke="#7a2d6b"/>
-      <path d="M782 346 Q820 330 858 346 L872 446 L768 446 Z" fill="#e85aa8"/>
-      <circle cx="820" cy="306" r="29" fill="#e0a77a"/>
-      <path d="M790 304 Q788 268 820 268 Q852 268 850 304 Q858 330 846 344 Q850 300 820 290 Q790 300 794 344 Q782 330 790 304 Z" fill="#f0b429"/>
-      <circle cx="810" cy="304" r="3.5" fill="#222" stroke="none"/>
-      <circle cx="831" cy="304" r="3.5" fill="#222" stroke="none"/>
-      <path d="M807 317 Q820 330 834 317" fill="#fff" stroke-width="3"/>
-      <!-- scatola "NUOVO!" -->
-      <rect x="788" y="368" width="64" height="52" rx="6" fill="#2fd0c0"/>
-      <path d="M788 384 L852 384" stroke-width="3"/>
-      <path d="M776 380 Q770 396 790 402 M864 380 Q870 396 850 402" fill="none" stroke="#e85aa8" stroke-width="12"/>
+      <ellipse cx="700" cy="250" rx="160" ry="58" fill="#9fc9e0"/>
+      <path d="M548 230 L516 206 L520 250 L516 294 L548 270 Z" fill="#7fb2cf"/>
+      <path d="M560 250 L840 250" stroke-width="3"/>
+      <rect x="660" y="306" width="80" height="26" rx="8" fill="#f3f0e8"/>
+      <path d="M680 306 L686 296 M720 306 L714 296" stroke-width="3"/>
+      <path d="M860 250 L950 250" stroke-width="2"/>
+      <path d="M950 236 L950 264 L910 280 L870 266 L870 234 L910 220 Z" fill="#fff"/>
     </g>
-    <text x="820" y="412" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="13" fill="#fff">NUOVO!</text>
-    <g fill="#ffd23f" stroke="#33333f" stroke-width="2">
-      <path class="spark" d="M772 356 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 Z"/>
-      <path class="spark b" d="M866 360 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 Z"/>
-    </g>
+    <text x="700" y="262" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" fill="#fff" stroke="#33333f" stroke-width="1.5">OFFERTA!</text>
+    <text x="910" y="257" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="13" fill="#e0002b">-50%</text>
   </g>
-
-  <!-- ===== La cacchina e lo splat ===== -->
-  <g transform="translate(600,190)">
+  <g stroke="#33333f" stroke-width="4" stroke-linejoin="round">
+    <path d="M600 500 L600 440" stroke="#8a5a2b" stroke-width="10"/>
+    <circle cx="600" cy="420" r="34" fill="#8cc49a"/>
+    <path d="M820 500 L820 450" stroke="#8a5a2b" stroke-width="10"/>
+    <circle cx="820" cy="430" r="28" fill="#8cc49a"/>
+  </g>
+  <g transform="translate(700,142)">
     <g class="drop">
       <path d="M0 -10 Q8 0 7 6 Q6 13 0 13 Q-6 13 -7 6 Q-8 0 0 -10 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="2.5"/>
     </g>
   </g>
-  <g transform="translate(600,272)">
+  <g transform="translate(700,196)">
     <g class="splat">
       <path d="M-24 2 Q-26 -10 -14 -10 Q-12 -20 0 -18 Q10 -26 18 -14 Q30 -14 26 -2 Q32 6 20 8 Q10 14 0 9 Q-12 14 -20 8 Q-30 8 -24 2 Z" fill="#fffdf6" stroke="#8a7a66" stroke-width="3"/>
       <circle cx="-6" cy="-6" r="3" fill="#d9cdb8"/>
@@ -139,8 +92,7 @@
       <path d="M-34 -18 L-42 -26 M34 -18 L42 -26 M0 -30 L0 -40" stroke="#ff9f1c" stroke-width="4" stroke-linecap="round"/>
     </g>
   </g>
-  <!-- "?!" sopra il venditore -->
-  <g transform="translate(530,236)">
+  <g transform="translate(610,180)">
     <g class="huh">
       <path d="M14 18 L32 36 L4 24 Z" fill="#fff" stroke="#33333f" stroke-width="4" stroke-linejoin="round"/>
       <circle r="24" fill="#fff" stroke="#33333f" stroke-width="4"/>
@@ -148,7 +100,6 @@
     </g>
   </g>
 
-  <!-- ===== Il piccione di Tubotì ===== -->
   <g transform="translate(108,397)">
     <g class="pg">
       <g transform="scale(1.15)" stroke="#33333f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">

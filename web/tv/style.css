@@ -1,11 +1,13 @@
 /* Tubotì - disegnata per 1920x1080; 1rem = 16 px sul televisore (vedi scaleToScreen in app.js). */
 :root {
-  --bg: #fff6e9;
-  --ink: #2a2440;
-  --muted: #7a7090;
-  --red: #ff0000;
-  --focus: #ff0000;
+  /* Toni rilassanti: salvia chiaro, ardesia, verde acqua tenue */
+  --bg: #eef4ef;
+  --ink: #2f3e46;
+  --muted: #6e7f83;
+  --red: #4f9d8d;   /* colore principale (il nome resta per compatibilità) */
+  --focus: #3f8f80;
   --card: #ffffff;
+  --shadow: #d3e1d7;
 }
 * { box-sizing: border-box; }
 html, body {
@@ -30,14 +32,14 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .pair-code {
   font-size: 7.5rem; font-weight: 700; letter-spacing: .6rem; color: var(--red); white-space: nowrap;
   background: #fff; border-radius: 2rem; display: inline-block; padding: 1rem 3rem; margin: 1rem;
-  box-shadow: 0 .6rem 0 #e8d9c4;
+  box-shadow: 0 .6rem 0 var(--shadow);
 }
 
 /* Codici QR: si inquadrano con il telefono invece di scrivere l'indirizzo */
 .qr-row { display: flex; align-items: center; justify-content: center; }
 .qr-box { display: inline-block; text-align: center; }
 .qr-box:empty { display: none; }
-.qr-box svg { width: 15rem; height: 15rem; background: #fff; padding: .8rem; border-radius: 1.2rem; box-shadow: 0 .6rem 0 #e8d9c4; display: block; margin: 0 auto; }
+.qr-box svg { width: 15rem; height: 15rem; background: #fff; padding: .8rem; border-radius: 1.2rem; box-shadow: 0 .6rem 0 var(--shadow); display: block; margin: 0 auto; }
 .qr-box .qr-hint { font-size: 1.5rem; color: var(--muted); margin-top: .8rem; }
 .qr-row .qr-box { margin-left: 3rem; }
 .msg.empty .qr-box { display: block; margin-top: 3rem; }
@@ -50,7 +52,7 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .hint { font-size: 1.5rem; color: var(--muted); }
 .chip {
   font-size: 2rem; padding: .8rem 2rem; margin-left: 1.5rem; border-radius: 3rem; background: #fff;
-  box-shadow: 0 .3rem 0 #e8d9c4; border: .35rem solid transparent;
+  box-shadow: 0 .3rem 0 var(--shadow); border: .35rem solid transparent;
 }
 .channel-avatar { width: 5.5rem; height: 5.5rem; border-radius: 50%; margin-right: 1.5rem; object-fit: cover; }
 
@@ -73,7 +75,7 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .tile .name { font-size: 2rem; margin-top: .8rem; font-weight: 600; }
 
 /* Video */
-.card { flex: 0 0 auto; width: 24rem; margin-right: 2rem; border-radius: 1.2rem; background: var(--card); box-shadow: 0 .4rem 0 #e8d9c4; border: .35rem solid transparent; overflow: hidden; }
+.card { flex: 0 0 auto; width: 24rem; margin-right: 2rem; border-radius: 1.2rem; background: var(--card); box-shadow: 0 .4rem 0 var(--shadow); border: .35rem solid transparent; overflow: hidden; }
 .card .thumb { position: relative; width: 100%; height: 13.5rem; background: #ddd; }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card .dur { position: absolute; right: .6rem; bottom: .8rem; background: rgba(0,0,0,.75); color: #fff; font-size: 1.3rem; padding: .1rem .6rem; border-radius: .4rem; }
@@ -84,12 +86,12 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 /* Profili */
 .profiles { display: flex; justify-content: center; margin-top: 3rem; }
 .profile { width: 18rem; margin: 0 2rem; padding: 1.5rem; border-radius: 2rem; border: .4rem solid transparent; }
-.profile .avatar { font-size: 9rem; background: #fff; border-radius: 50%; width: 14rem; height: 14rem; line-height: 14rem; margin: 0 auto; box-shadow: 0 .5rem 0 #e8d9c4; }
+.profile .avatar { font-size: 9rem; background: #fff; border-radius: 50%; width: 14rem; height: 14rem; line-height: 14rem; margin: 0 auto; box-shadow: 0 .5rem 0 var(--shadow); }
 .profile .name { font-size: 2.6rem; margin-top: 1rem; font-weight: 600; }
 
 /* Focus del telecomando: bordo rosso, ingrandimento */
 .focusable { transition: transform .12s ease-out; }
-.focused { border-color: var(--focus) !important; transform: scale(1.08); box-shadow: 0 .8rem 2rem rgba(255,0,0,.25) !important; position: relative; z-index: 2; }
+.focused { border-color: var(--focus) !important; transform: scale(1.08); box-shadow: 0 .8rem 2rem rgba(63,143,128,.3) !important; position: relative; z-index: 2; }
 .chip.focused, .key.focused { background: var(--red); color: #fff; }
 
 /* Ricerca */
@@ -102,7 +104,7 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .chip.who .tick { display: inline-block; width: 2.2rem; }
 .search-layout { position: absolute; top: 9rem; left: 4rem; right: 0; bottom: 0; display: flex; }
 .keyboard { width: 46rem; display: flex; flex-wrap: wrap; align-content: flex-start; }
-.key { width: 6rem; height: 6rem; line-height: 6rem; margin: 0 .5rem .5rem 0; text-align: center; font-size: 2.4rem; font-weight: 600; background: #fff; border-radius: 1rem; border: .3rem solid transparent; box-shadow: 0 .3rem 0 #e8d9c4; }
+.key { width: 6rem; height: 6rem; line-height: 6rem; margin: 0 .5rem .5rem 0; text-align: center; font-size: 2.4rem; font-weight: 600; background: #fff; border-radius: 1rem; border: .3rem solid transparent; box-shadow: 0 .3rem 0 var(--shadow); }
 .key.special { background: #ffe1d6; }
 .results { flex: 1; overflow: hidden; display: flex; flex-wrap: wrap; align-content: flex-start; padding: 1rem 2rem 4rem; }
 .results .card { width: 21rem; margin: 0 1.6rem 1.6rem 0; }
@@ -120,7 +122,7 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
   display: none; flex-direction: column; align-items: center; justify-content: center; }
 .ad-cover.on { display: flex; }
 /* Scenetta: il piccione si alza dalla TV e fa la cacca sulla "pubblicità" (animata dentro l'SVG) */
-.ad-scene { width: 96rem; height: 54rem; max-width: 92%; }
+.ad-scene { width: 64rem; height: 36rem; max-width: 70%; }
 .ad-text { font-size: 3.4rem; font-weight: 700; color: var(--ink); margin-top: 1rem; text-align: center; }
 .ad-dots { margin-top: 2rem; }
 .ad-dots span { display: inline-block; width: 1.6rem; height: 1.6rem; margin: 0 .6rem; border-radius: 50%;
@@ -168,7 +170,7 @@ body.is-end #bg-logo { display: none; }
 .end-pigeon .wing-l { transform-origin: -18px -38px; }
 .end-pigeon .wing-r { transform-origin: 18px -38px; }
 .end-home { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); font-size: 2.4rem; padding: 1rem 3rem;
-  background: #fff; border-radius: 3rem; box-shadow: 0 .4rem 0 #e8d9c4; border: .35rem solid transparent;
+  background: #fff; border-radius: 3rem; box-shadow: 0 .4rem 0 var(--shadow); border: .35rem solid transparent;
   opacity: 0; transition: opacity .6s; white-space: nowrap; }
 #s-end.ready .end-home { opacity: 1; }
 #s-end .end-home.focused { transform: translateX(-50%) scale(1.08); background: var(--red); color: #fff; }
@@ -178,7 +180,7 @@ body.is-end #bg-logo { display: none; }
 #s-end.garden .end-stage { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
 /* Le tre scene si alternano ogni 6 secondi, in dissolvenza, finché si resta su questa schermata. */
 .end-garden { position: absolute; left: 50%; top: 16%; width: 76%; transform: translateX(-50%) scale(.94);
-  opacity: 0; border-radius: 3rem; box-shadow: 0 .8rem 0 #e8d9c4; }
+  opacity: 0; border-radius: 3rem; box-shadow: 0 .8rem 0 var(--shadow); }
 #s-end.garden .end-garden { animation: end-scenes 18s ease-in-out infinite both; }
 #s-end.garden .end-garden.s2 { animation-delay: 6s; }
 #s-end.garden .end-garden.s3 { animation-delay: 12s; }
@@ -228,6 +230,6 @@ body.is-end #bg-logo { display: none; }
   10%  { opacity: 1; background: #fff; transform: scale(1, 1); }
   45%  { opacity: 1; background: #fff; transform: scale(1, .03); }
   70%  { opacity: 1; background: #fff; transform: scale(.03, .03); }
-  71%  { opacity: 1; background: #2a2440; transform: scale(1, 1); }
-  100% { opacity: 1; background: #2a2440; transform: scale(1, 1); }
+  71%  { opacity: 1; background: #2f3e46; transform: scale(1, 1); }
+  100% { opacity: 1; background: #2f3e46; transform: scale(1, 1); }
 }

@@ -1,6 +1,6 @@
 /* Tubotì - stile della pagina di presentazione (italiano: index.html, inglese: en/index.html). */
-:root { --bg: #fff6e9; --ink: #2a2440; --muted: #6b6380; --red: #e0002b; --card: #fff; }
-@media (prefers-color-scheme: dark) { :root { --bg: #1c1a26; --ink: #f2eef8; --muted: #a49cb8; --red: #ff5c7a; --card: #282535; } }
+:root { --bg: #f1f5f1; --ink: #2f3e46; --muted: #6e7f83; --red: #3f8f80; --card: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1d2729; --ink: #e6efec; --muted: #9db0ac; --red: #7fc3b3; --card: #263235; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, "Segoe UI", sans-serif; }
 main { max-width: 720px; margin: 0 auto; padding: 16px 16px 64px; text-align: center; }
 .langs { display: flex; justify-content: flex-end; gap: 10px; }

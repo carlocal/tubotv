@@ -602,9 +602,20 @@
     this.renderTbDebug();
   };
 
+  // Scenette del piccione sulla pubblicità (web/common/ad/, generate da tools/make-ad-scenes.js):
+  // una a caso ogni volta, mai la stessa due volte di fila.
+  var AD_SCENES = ["venditori", "auto", "palazzi", "animali", "furgone", "dirigibile"];
+  var lastAdScene = -1;
+  function pickAdScene() {
+    var i = Math.floor(Math.random() * AD_SCENES.length);
+    if (i === lastAdScene) i = (i + 1) % AD_SCENES.length;
+    lastAdScene = i;
+    return "../common/ad/" + AD_SCENES[i] + ".svg";
+  }
+
   TvApp.prototype.setAdCover = function (on) {
     var pl = this.player;
-    if (on && pl && !pl.ad) { pl.adSince = Date.now(); this.tb.covered++; }
+    if (on && pl && !pl.ad) { pl.adSince = Date.now(); this.tb.covered++; $("ad-scene").src = pickAdScene(); }
     if (pl) pl.ad = on;
     $("ad-cover").classList.toggle("on", on);
   };
