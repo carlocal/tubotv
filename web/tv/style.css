@@ -59,6 +59,9 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .row { margin: 1rem 0 2rem; }
 .row h2 { font-size: 2.4rem; margin: 0 0 .5rem 4rem; }
 .row-items { display: flex; overflow: hidden; padding: 1.2rem 4rem 1.6rem; position: relative; }
+/* Canali in home: vanno a capo e scendono (dall'alto verso il basso), niente scorrimento laterale */
+.row-items.grid { flex-wrap: wrap; overflow: visible; }
+.row-items.grid .tile { margin-bottom: 2rem; }
 
 /* Canali: immagini grandi */
 .tile { flex: 0 0 auto; width: 19rem; margin-right: 2.5rem; text-align: center; border-radius: 2rem; padding: 1rem; border: .4rem solid transparent; }
@@ -116,14 +119,14 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .ad-cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg);
   display: none; flex-direction: column; align-items: center; justify-content: center; }
 .ad-cover.on { display: flex; }
-.ad-logo { width: 22rem; height: 22rem; animation: ad-bob 1.6s ease-in-out infinite; }
-.ad-text { font-size: 3.4rem; font-weight: 700; color: var(--ink); margin-top: 2.5rem; text-align: center; }
+/* Scenetta: il piccione si alza dalla TV e fa la cacca sulla "pubblicità" (animata dentro l'SVG) */
+.ad-scene { width: 96rem; height: 54rem; max-width: 92%; }
+.ad-text { font-size: 3.4rem; font-weight: 700; color: var(--ink); margin-top: 1rem; text-align: center; }
 .ad-dots { margin-top: 2rem; }
 .ad-dots span { display: inline-block; width: 1.6rem; height: 1.6rem; margin: 0 .6rem; border-radius: 50%;
   background: var(--red); animation: ad-dot 1.2s ease-in-out infinite; }
 .ad-dots span:nth-child(2) { animation-delay: .2s; }
 .ad-dots span:nth-child(3) { animation-delay: .4s; }
-@keyframes ad-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-1.5rem) rotate(3deg); } }
 @keyframes ad-dot { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
 .tb-debug { display: none; position: fixed; top: .6rem; left: .6rem; z-index: 50; padding: .4rem 1rem;
   background: rgba(0,0,0,.75); color: #fff; font: 1.4rem monospace; border-radius: .6rem; pointer-events: none; }

@@ -78,10 +78,11 @@
     return e && (e.reason === "unpaired" || e.reason === "revoked");
   }
 
-  function row(title, cards, extraClass) {
+  /** Una riga che scorre in orizzontale, oppure (grid) una griglia che va a capo e scende. */
+  function row(title, cards, extraClass, grid) {
     var section = el("section", "row" + (extraClass ? " " + extraClass : ""));
     section.appendChild(el("h2", "", title));
-    var items = el("div", "row-items hscroll");
+    var items = el("div", grid ? "row-items grid" : "row-items hscroll");
     cards.forEach(function (c) { items.appendChild(c); });
     section.appendChild(items);
     return section;
@@ -375,7 +376,10 @@
       tile._onEnter = function () { self.openChannel(c); };
       return tile;
     });
-    if (chans.length) body.appendChild(row(T("tv.yourChannels"), chans, "channels"));
+    // Tutti i canali e le serie in una griglia che scende dall'alto verso il basso. Niente riga
+    // "Continua a guardare": la home non richiama i video lasciati a metà (si riprendono comunque
+    // dal punto giusto aprendoli dal canale).
+    if (chans.length) body.appendChild(row(T("tv.yourChannels"), chans, "channels", true));
     else {
       var empty = el("div", "msg empty", T("tv.empty"));
       var qr = el("div", "qr-box");
@@ -385,15 +389,6 @@
     }
 
     var prog = this.activity.progress;
-    var cont = Object.keys(prog).map(function (id) { return Object.assign({ id: id }, prog[id]); })
-      .filter(function (p) { return p.t >= RESUME_MIN_SEC && self.findVideo(p.id); })
-      .sort(function (a, b) { return b.at - a.at; }).slice(0, 12)
-      .map(function (p) {
-        var v = self.findVideo(p.id);
-        return videoCard(v, "cont", p, function () { self.play(v); });
-      });
-    if (cont.length) body.appendChild(row(T("tv.continue"), cont));
-
     var favs = this.activity.favorites.filter(function (f) { return self.findVideo(f.id); }).map(function (f) {
       var v = self.findVideo(f.id);
       return videoCard(v, "fav", prog[v.id], function () { self.play(v); });

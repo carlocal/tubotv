@@ -434,11 +434,81 @@
       return h("div", {},
         h("div", { class: "row-between" }, h("h2", {}, T("p.channelsOf", { name: p.name })),
           p.channels.length ? h("button", { class: "btn small", onclick: () => this.share() }, T("p.share")) : null),
+        p.channels.length ? this.insideSearch(p) : null,
         approved,
         h("h3", {}, T("p.addChannel")),
         kinds,
         h("p", { class: "muted small" }, T(series ? "p.searchTipSeries" : "p.searchTip")),
         form, results);
+    }
+
+    /**
+     * "Cerca nei canali": tra canali, serie e video che il bambino vede sulla TV (stesso catalogo
+     * dell'app TV e dell'anteprima). Ogni video si può nascondere da qui.
+     */
+    insideSearch(p) {
+      const input = h("input", { type: "search", placeholder: T("p.searchInsidePh"), value: this.insideQuery || "" });
+      const results = h("div", { class: "inside-results" });
+      let timer = null, seq = 0;
+      const run = async () => {
+        const q = input.value.trim();
+        this.insideQuery = q;
+        const my = ++seq;
+        results.innerHTML = "";
+        if (!q) return;
+        // Canali e serie per nome (quello scelto dal genitore o quello di YouTube)
+        const named = [];
+        p.channels.forEach((c) => {
+          named.push({ title: shownName(c), channelTitle: c.title, open: c });
+          c.series.filter((s) => !s.all).forEach((s) => named.push({ title: shownName(s), channelTitle: shownName(c) + " " + s.title, open: c, series: true }));
+        });
+        const chans = R.searchVideos(named, q);
+        if (chans.length) {
+          results.appendChild(h("h4", {}, T("p.searchInsideChannels")));
+          results.appendChild(h("div", { class: "list" }, chans.slice(0, 20).map((x) => h("button", {
+            class: "item", onclick: () => { this.openChannelId = x.open.id; this.render(); }
+          }, h("img", { class: "avatar", src: x.open.thumb, alt: "" }),
+            h("div", { class: "grow" }, h("div", { class: "title" }, (x.series ? "📚 " : "") + x.title),
+              x.series ? h("div", { class: "muted small" }, shownName(x.open)) : null),
+            h("span", { class: "chev" }, "›")))));
+        }
+        // Video: dal catalogo (può servire qualche secondo la prima volta)
+        const wait = h("p", { class: "muted small" }, T("p.searching"));
+        results.appendChild(wait);
+        let videos = [];
+        try {
+          const cat = await this.catalogFor(p);
+          videos = R.searchVideos(cat.videos || [], q);
+        } catch (e) {
+          if (my === seq) wait.replaceWith(h("p", { class: "error" }, e.message));
+          return;
+        }
+        if (my !== seq) return; // nel frattempo è stato scritto altro
+        wait.remove();
+        if (videos.length) {
+          results.appendChild(h("h4", {}, T("p.searchInsideVideos", { n: videos.length })));
+          results.appendChild(h("div", { class: "list" }, videos.slice(0, 40).map((v) => this.videoRow(v, "block"))));
+        }
+        if (!chans.length && !videos.length) results.appendChild(h("p", { class: "muted" }, T("p.searchInsideNone", { name: p.name })));
+      };
+      input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 350); });
+      const form = h("form", { class: "search", onsubmit: (ev) => { ev.preventDefault(); clearTimeout(timer); run(); } },
+        input, h("button", { class: "btn primary", type: "submit" }, T("p.search")));
+      if (this.insideQuery) setTimeout(run, 0); // dopo un ritorno sulla scheda, ripete la ricerca
+      return h("div", { class: "inside-search" },
+        h("h3", {}, T("p.searchInside")),
+        h("p", { class: "muted small" }, T("p.searchInsideHelp", { name: p.name })),
+        form, results);
+    }
+
+    /** Catalogo del bambino come lo vede la TV (stesso costruttore dell'anteprima, con la sua cache). */
+    async catalogFor(p) {
+      if (!this.previewBuilder || this.previewBuilderYt !== this.yt) {
+        const C = window.TuboCatalog;
+        this.previewBuilder = new C.CatalogBuilder(this.yt, new C.LocalCache(this.storage, "tubo-pc:"), () => Date.now(), 3 * 3600 * 1000);
+        this.previewBuilderYt = this.yt;
+      }
+      return this.previewBuilder.build(p);
     }
 
     fillSearchResults(box) {
@@ -581,14 +651,9 @@
     }
 
     async buildPreview(p, screen, side) {
-      if (!this.previewBuilder || this.previewBuilderYt !== this.yt) {
-        const C = window.TuboCatalog;
-        this.previewBuilder = new C.CatalogBuilder(this.yt, new C.LocalCache(this.storage, "tubo-pc:"), () => Date.now(), 3 * 3600 * 1000);
-        this.previewBuilderYt = this.yt;
-      }
       let cat;
       try {
-        cat = await this.previewBuilder.build(p);
+        cat = await this.catalogFor(p);
       } catch (e) {
         screen.innerHTML = "";
         screen.appendChild(h("p", { class: "error tvp-msg" }, e.message));
@@ -613,7 +678,8 @@
       screen.appendChild(this.previewTop(p, T("app.name")));
       if (!tiles.length) { screen.appendChild(h("p", { class: "tvp-msg" }, T("tv.empty"))); return; }
       screen.appendChild(h("div", { class: "tvp-row-title" }, T("tv.yourChannels")));
-      screen.appendChild(h("div", { class: "tvp-row" }, tiles.map((t) => h("button", {
+      // Come sulla TV: canali in griglia, dall'alto verso il basso.
+      screen.appendChild(h("div", { class: "tvp-grid" }, tiles.map((t) => h("button", {
         class: "tvp-tile" + (t.kind === "series" ? " series" : ""),
         onclick: () => this.previewOpen(p, cat, t, screen)
       }, t.kind === "series" ? h("b", { class: "tvp-kind" }, T("tv.seriesBadge")) : null,
